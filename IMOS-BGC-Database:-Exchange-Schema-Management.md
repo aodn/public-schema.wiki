@@ -47,7 +47,9 @@ All operational processes should ensure the latest agreed production version of 
 **TODO:** Confirm with AODN DevOps that this tag/promote approach will be feasible and appropriate for this repo 
 
 
-# Schema change workflow 
+# Schema change workflow **DRAFT**
+
+**TODO:** review, update, implement
 
 If a change is required in an existing schema that is already being harvested by AODN, the following steps must be taken to implement the change without breaking the ongoing harvests: 
 
