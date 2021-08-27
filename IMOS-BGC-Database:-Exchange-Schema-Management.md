@@ -31,7 +31,11 @@ Project members at both CSIRO and AODN have access to create branches and push c
 
 The schema specifications themselves can be validated automatically at each commit, so that any errors are caught early.
 
-**TODO:** set up GitHub actions to validate schema documents. 
+**TODO:** set up GitHub actions to
+* validate schema documents
+* validate Geoserver layers against the schema documents
+
+The SQL code used to generate the products in the AODN database are also stored in this repository, alongside the schema definitions.
 
 
 # How the schemas are used 
@@ -51,20 +55,21 @@ All operational processes should ensure the latest agreed production version of 
 
 **TODO:** review, update, implement
 
-If a change is required in an existing schema that is already being harvested by AODN, the following steps must be taken to implement the change without breaking the ongoing harvests: 
+Changes to schemas already defined in this repository may be initially discussed in an [issue](https://github.com/aodn/public-schema/issues).
+Once the scope of changes has been agreed on, the following steps will be taken to implement them: 
 
-1) Changes are committed in a newly created branch in the repository (started from the current **master** branch). 
+1) Schema changes are committed in a newly created branch in the repository (started from the current **master** branch). 
 
-2) A Pull Request (PR) is created, reviews are requested, and all project staff are notified. Changes proposed by CSIRO should be reviewed by AODN staff, and vice versa. 
+2) A new Pull Request (PR) is created, reviews are requested, and relevant project staff are notified. Changes proposed by CSIRO should be reviewed by AODN staff, and vice versa.
 
 3) The PR is reviewed and updated if requested. 
 
-4) Any corresponding updates required in the AODN ingestion pipelines are prepared and merged. 
+4) Any corresponding updates to the SQL code (used to generate products at AODN) are added in the same branch/PR. 
 
 5) Reviewer approves and merges the PR. A new version tag is created automatically (by AODN Jenkins service). 
 
-6) CSIRO Geoserver is updated to apply the schema changes. _The timing of this needs to be coordinated with AODN to allow time for testing and deployment of changes before the next scheduled harvest._ 
+6) CSIRO Geoserver is updated to apply the schema changes. The timing of this is not critical. _Any time the layers available on CSIRO Geoserver are inconsistent with the schemas defined in the **master** branch, the harvest at AODN will fail. This will delay updates to the data available via the AODN Portal, but the previously harvested data will remain available._
 
-7) Harvest of the updated schemas is tested in the AODN testing environment. If there are any problems, they are either fixed immediately, or the CSIRO Geoserver configuration is rolled back to the previous version of the schemas. 
+7) Harvest of the updated schemas is tested in the AODN testing environment. If there are any problems, they may require further changes to be applied in a new Pull Request.
 
-8) If testing is successful, the new schema version (along with any corresponding pipeline changes) is promoted to the AODN production environment. 
+8) If testing is successful, the new schema version is promoted to the AODN production environment. 
