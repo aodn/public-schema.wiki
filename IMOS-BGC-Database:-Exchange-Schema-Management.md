@@ -1,13 +1,15 @@
 # Purpose 
 
-Ongoing management of the IMOS BGC Database will involve regular harvesting of data from the BGC database at CSIRO (via Geoserver) into the AODN Harvest database. The data harvested will consist of many individual tables (= WFS layers, CSV files). The harvest process relies on previous agreement between CSIRO and AODN about the exact schema for each of these tables. 
+Ongoing management of the IMOS BGC Database involves regular harvesting of data from the BGC database at CSIRO into the AODN Harvest database. The data harvested consists of many individual tables. Each table is served by the CSIRO Geoserver as a Web Feature Service (WFS) layer, and downloaded by AODN in comma-separated-varaibles (CSV) format as the first step of the harvest.
+
+The harvest process relies on previous agreement between CSIRO and AODN about the exact schema for each of these tables. 
 
 This document describes how these schemas are defined, where they are used, and how schema changes are managed. 
 
 
 # Details to be specified in a schema 
 
-The schema for a table/layer specifies, for each column (or property in WFS terms): 
+The schema for a table specifies, for each column (or "property" in WFS terms): 
 * The name (case-sensitive) 
 * The data type (e.g., integer, floating-point, string, or timestamp) 
 * Format (e.g., YYYY-MM-DD for dates) 
@@ -18,22 +20,18 @@ The schema should also specify a primary key column(s) and may also identify for
 
 # Specification format 
 
-Schemas are specified as YAML files following the [TableSchema](https://specs.frictionlessdata.io/table-schema) format. 
+Each table is described as a YAML file, following the [Frictionless](https://frictionlessdata.io/) framework's [Tabular Data Resource](https://specs.frictionlessdata.io/tabular-data-resource/) and [Table Schema](https://specs.frictionlessdata.io/table-schema) formats. 
 
-This format has support in several popular languages, including Python ([tableschema](https://pypi.org/project/tableschema) or [frictionless](https://pypi.org/project/frictionless)), [R](https://github.com/christophergandrud/dpmr), [Java](https://github.com/frictionlessdata/tableschema-java)/[JavaScript](https://github.com/frictionlessdata/datapackage-js). 
+This framework has support in several popular languages, including [Python](https://pypi.org/project/frictionless), [R](https://github.com/christophergandrud/dpmr), [Java](https://github.com/frictionlessdata/tableschema-java) and [JavaScript](https://github.com/frictionlessdata/datapackage-js). 
 
 
 # Schema specification repository 
 
 The schema specifications are stored in [this](https://github.com/aodn/public-schema) public GitHub repository.   
 
-Project members at both CSIRO and AODN have access to create branches and push commits. Changes to the **master** branch can only be made via a Pull Request and must be reviewed by another party before it can be merged.  
+Project members at both CSIRO and AODN have access to create branches and push commits. Changes to the **master** branch can only be made via a Pull Request and must be reviewed by another party before they can be merged.  
 
-The schema specifications themselves can be validated automatically at each commit, so that any errors are caught early.
-
-**TODO:** set up GitHub actions to
-* validate schema documents
-* validate Geoserver layers against the schema documents
+The schema specifications are validated automatically at each commit (using [GitHub Actions](https://github.com/aodn/public-schema/actions)), so that any errors are caught early. This validation checks the format of each Data Resource file, and its consistency with the corresponding data available on the CSIRO Geoserver.
 
 The SQL code used to generate the products in the AODN database are also stored in this repository, alongside the schema definitions.
 
@@ -44,7 +42,7 @@ The schema specifications in the repository are the single point of truth for th
 
 * CSIRO: To configure and validate WFS layers delivered via the CSIRO Geoserver 
 * AODN: To validate CSV files (downloaded from CSIRO Geoserver via WFS) 
-* AODN: To set up target schemas in the AODN database to hold the harvested raw data 
+* AODN: To set up target tables in the AODN database to hold the harvested raw data 
 
 All operational processes should ensure the latest agreed production version of the schemas are used. This is the version pointed to by the **prod** tag (which is managed by the AODN Jenkins continuous integration service - consistently with other AODN code and config).
 
