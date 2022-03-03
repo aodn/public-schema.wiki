@@ -49,6 +49,22 @@ All operational processes should ensure the latest agreed production version of 
 **TODO:** Confirm with AODN DevOps that this tag/promote approach will be feasible and appropriate for this repo 
 
 
+# What changes when & impact
+
+The first point to note is that any changes made in the public-schema repository, or in the raw data served by CSIRO Geoserver will only directly affect the process of harvesting the latest data to AODN and updating the products. Even if this process fails, all previously published products will continue to be accessible via the AODN Portal.
+
+The table below summarises the impacts for making changes related to raw data that are already being periodically harvested to AODN and products already published on the AODN Portal.
+
+| Change                                     | Impact | Details                                                                       |
+|--------------------------------------------|--------|-------------------------------------------------------------------------------|
+| Update yaml schema files in a Pull Request | Low    | GitHub Action validates against CSIRO Geoserver layers, fails if inconsistent |
+ | Update product SQL file in a Pull Request  | Low    | Code change available for review (consistency with raw data not checked)      |
+| Merge Pull Request of schema changes       | High   | May break harvest at AODN until CSIRO Geoserver layers made consistent        |
+| Change schema in CSIRO Geoserver layers    | High   | May break harvest at AODN until schema files made consistent                  |
+ | Merge PR of SQL changes | High   | May break product generation at AODN if SQL inconsistent with raw data |
+
+
+
 # Schema change workflow **DRAFT**
 
 **TODO:** review, update, implement
