@@ -44,9 +44,9 @@ The schema specifications in the repository are the single point of truth for th
 * AODN: To validate CSV files (downloaded from CSIRO Geoserver via WFS) 
 * AODN: To set up target tables in the AODN database to hold the harvested raw data 
 
-All operational processes should ensure the latest agreed production version of the schemas are used. This is the version pointed to by the **prod** tag (which is managed by the AODN Jenkins continuous integration service - consistently with other AODN code and config).
+All operational processes should ensure the latest agreed version of the schemas and product generation code are used, i.e., from the current **master** branch of the [public-schema](https://github.com/aodn/public-schema) repository.
 
-**TODO:** Confirm with AODN DevOps that this tag/promote approach will be feasible and appropriate for this repo 
+At AODN, the harvest of raw data and generation of products is scheduled to run once a week (_on Monday night after work hours_). _NOTE: As of 2022-03-03 this is not yet impolemented, and the harvest is run manually as required._ **TODO: Review & implement**
 
 
 # What changes when & impact
@@ -65,25 +65,28 @@ The table below summarises the impacts for making changes related to raw data th
 
 
 
-# Schema change workflow **DRAFT**
+# Schema change workflow
+**DRAFT UPDATED 2022-03-03**
 
 **TODO:** review, update, implement
 
 Changes to schemas already defined in this repository may be initially discussed in an [issue](https://github.com/aodn/public-schema/issues).
 Once the scope of changes has been agreed on, the following steps will be taken to implement them: 
 
-1) Schema changes are committed in a newly created branch in the repository (started from the current **master** branch). 
+1. Schema changes are committed in a newly created branch in the [public-schema](https://github.com/aodn/public-schema) repository (started from the current **master** branch). 
 
-2) A new Pull Request (PR) is created, reviews are requested, and relevant project staff are notified. Changes proposed by CSIRO should be reviewed by AODN staff, and vice versa.
+2. A new Pull Request (PR) is created, reviews are requested, and relevant project staff are notified. Changes proposed by CSIRO should be reviewed by AODN staff, and vice versa.
 
-3) The PR is reviewed and updated if requested. 
+3. The PR is reviewed and updated if requested.
 
-4) Any corresponding updates to the SQL code (used to generate products at AODN) are added in the same branch/PR. 
+4. The proposed changes are applied to the relevant layers (tables) in the CSIRO Geoserver. This allows verification that the changes are applied consistently with the updated schema files.
 
-5) Reviewer approves and merges the PR. A new version tag is created automatically (by AODN Jenkins service). 
+  _NOTE: Any time the layers available on CSIRO Geoserver are inconsistent with the schemas defined in the **master** branch, the harvest at AODN will fail. This will delay updates to the data available via the AODN Portal, though the previously published products will remain available._
 
-6) CSIRO Geoserver is updated to apply the schema changes. The timing of this is not critical. _Any time the layers available on CSIRO Geoserver are inconsistent with the schemas defined in the **master** branch, the harvest at AODN will fail. This will delay updates to the data available via the AODN Portal, but the previously harvested data will remain available._
+5. Any corresponding updates to the SQL code (used to generate products at AODN) are added in the same branch/PR to ensure consistency with raw data.
 
-7) Harvest of the updated schemas is tested in the AODN testing environment. If there are any problems, they may require further changes to be applied in a new Pull Request.
+6. Reviewer approves and merges the PR to the **master** branch.
 
-8) If testing is successful, the new schema version is promoted to the AODN production environment. 
+8. Harvest of the updated schemas is tested in the AODN testing environment. If there are any problems, they may require further schema changes to be applied in a new Pull Request, or in CSIRO Geoserver. (If there are any issues that may take a while to resolve, the changes can be reverted in the **master** branch and in Geoserver, so that harvest and updates to previously published data can continue.)
+
+9. At the end of each day (5pm AEST), the schema files and product generation code used in the AODN production environment are updated from the current **master** branch of [public-schema](https://github.com/aodn/public-schema). They will take effect the next time the weekly scheduled harvest runs. 
