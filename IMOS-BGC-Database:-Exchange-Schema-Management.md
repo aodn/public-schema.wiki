@@ -20,9 +20,9 @@ The schema should also specify a primary key column(s) and may also identify for
 
 # Specification format 
 
-Each table is described as a YAML file, following the [Frictionless](https://frictionlessdata.io/) framework's [Tabular Data Resource](https://specs.frictionlessdata.io/tabular-data-resource/) and [Table Schema](https://specs.frictionlessdata.io/table-schema) formats. 
+Each table is described as a [YAML](https://docs.fileformat.com/programming/yaml/) file, following the [Frictionless](https://frictionlessdata.io/) framework's [Tabular Data Resource](https://specs.frictionlessdata.io/tabular-data-resource/) specification. This file includes the schema itself (in [Table Schema](https://specs.frictionlessdata.io/table-schema) format), a path to the resource (a URL to download the table from CSIRO Geoserver in CSV format), a table name, title, brief description, file format (CSV), and other details such as encoding and licence information. 
 
-This framework has support in several popular languages, including [Python](https://pypi.org/project/frictionless), [R](https://github.com/christophergandrud/dpmr), [Java](https://github.com/frictionlessdata/tableschema-java) and [JavaScript](https://github.com/frictionlessdata/datapackage-js). 
+The Frictionless framework has support in several popular languages, including [Python](https://pypi.org/project/frictionless), [R](https://github.com/christophergandrud/dpmr), [Java](https://github.com/frictionlessdata/tableschema-java) and [JavaScript](https://github.com/frictionlessdata/datapackage-js). 
 
 
 # Schema specification repository 
@@ -33,14 +33,14 @@ Project members at both CSIRO and AODN have access to create branches and push c
 
 The schema specifications are validated automatically at each commit (using [GitHub Actions](https://github.com/aodn/public-schema/actions)), so that any errors are caught early. This validation checks the format of each Data Resource file, and its consistency with the corresponding data available on the CSIRO Geoserver.
 
-The SQL code used to generate the products in the AODN database are also stored in this repository, alongside the schema definitions.
+The SQL code used to generate the products delivered via the AODN Portal are also stored in this repository, alongside the schema definitions.
 
 
 # How the schemas are used 
 
 The schema specifications in the repository are the single point of truth for the agreed data exchange schemas. They are referenced and used at multiple stages of the BGC data workflow, including: 
 
-* CSIRO: To configure and validate WFS layers delivered via the CSIRO Geoserver 
+* CSIRO: To describe WFS layers delivered via the CSIRO Geoserver 
 * AODN: To validate CSV files (downloaded from CSIRO Geoserver via WFS) 
 * AODN: To set up target tables in the AODN database to hold the harvested raw data 
 
@@ -61,7 +61,7 @@ The table below summarises the impacts for making changes related to raw data th
  | Update product SQL file in a Pull Request  | Low    | Code change available for review (consistency with raw data not checked)      |
 | Merge Pull Request of schema changes       | High   | May break harvest at AODN until CSIRO Geoserver layers made consistent        |
 | Change schema in CSIRO Geoserver layers    | High   | May break harvest at AODN until schema files made consistent                  |
- | Merge PR of SQL changes | High   | May break product generation at AODN if SQL inconsistent with raw data |
+ | Merge PR of SQL changes                    | High   | May break product generation at AODN if SQL inconsistent with raw data        |
 
 
 
