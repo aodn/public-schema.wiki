@@ -1,8 +1,8 @@
 # Purpose 
 
-Ongoing management of the IMOS BGC Database involves regular harvesting of data from the BGC database at CSIRO into the AODN Harvest database. The data harvested consists of many individual tables. Each table is served by the CSIRO Geoserver as a Web Feature Service (WFS) layer, and downloaded by AODN in comma-separated-varaibles (CSV) format as the first step of the harvest.
+Ongoing management of the IMOS BGC Database involves regular harvesting of data from the BGC database at CSIRO into the AODN Harvest database. The data harvested consists of many individual tables. Each table is served by the CSIRO Geoserver as a Web Feature Service (WFS) layer, and downloaded by AODN in comma-separated values (CSV) format as the first step of the harvest.
 
-The harvest process relies on previous agreement between CSIRO and AODN about the exact schema for each of these tables. 
+The harvest process relies on previous agreement between CSIRO and AODN about the exact schema for each of these tables. Regular technical meetings are scheduled to enable proposed changes to be discussed and agreed upon by both parties.
 
 This document describes how these schemas are defined, where they are used, and how schema changes are managed. 
 
@@ -46,12 +46,12 @@ The schema specifications in the repository are the single point of truth for th
 
 All operational processes should ensure the latest agreed version of the schemas and product generation code are used, i.e., from the current **master** branch of the [public-schema](https://github.com/aodn/public-schema) repository.
 
-At AODN, the harvest of raw data and generation of products is scheduled to run once a week (_on Monday night after work hours_). _NOTE: As of 2022-03-03 this is not yet impolemented, and the harvest is run manually as required._ **TODO: Review & implement**
+At AODN, the harvest of raw data and generation of products is scheduled to run once a week (_on Monday night after work hours_). _NOTE: As of 2022-03-03 this is not yet implemented, and the harvest is run manually as required._ **TODO: Review & implement**
 
 
 # Impact of changes
 
-The content of the public-schema repository and the CSIRO Geoserver layers are used to harvest the raw data to AODN and generate the products served via the AODN Portal. Errors on inconsistencies in this content may break this process and delay the publication of the latest data, or the addition of new products. However, even in such a case, all previously published products will continue to be accessible via the Portal.
+The content of the public-schema repository and the CSIRO Geoserver layers are used to harvest the raw data to AODN and generate the products served via the AODN Portal. Errors or inconsistencies in this content may break this process and delay the publication of the latest data, or the addition of new products. Even in such a case, however, all previously published products will continue to be accessible via the Portal.
 
 The table below summarises the impacts for making changes related to raw data that are already being periodically harvested to AODN and products already published on the AODN Portal.
 
