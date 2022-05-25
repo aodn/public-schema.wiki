@@ -66,9 +66,6 @@ The table below summarises the impacts for making changes related to raw data th
 
 
 # Schema change workflow
-**DRAFT UPDATED 2022-03-03**
-
-**TODO:** review, update, implement
 
 Changes to schemas already defined in this repository may be initially discussed in an [issue](https://github.com/aodn/public-schema/issues).
 Once the scope of changes has been agreed on, the following steps will be taken to implement them: 
