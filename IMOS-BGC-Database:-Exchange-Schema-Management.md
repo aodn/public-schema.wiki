@@ -46,7 +46,7 @@ The schema specifications in the repository are the single point of truth for th
 
 All operational processes should ensure the latest agreed version of the schemas and product generation code are used, i.e., from the current **master** branch of the [public-schema](https://github.com/aodn/public-schema) repository.
 
-At AODN, the harvest of raw data and generation of products is scheduled to run once a week (_on Monday night after work hours_). _NOTE: As of 2022-03-03 this is not yet implemented, and the harvest is run manually as required._ **TODO: Review & implement**
+At AODN, the harvest of raw data and generation of products is scheduled to run once a week on Wednesdays at 7:07am (BGC products) and 7:27am (CPR products). The harvest can be run manually if required.
 
 
 # Impact of changes
